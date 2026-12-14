@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Từ vựng, Bài tập & Viết tay Tiếng Trung — Bài 16, 17, 18</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-2: #162032;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --ok: #22c55e;
+      --bad: #ef4444;
+      --border: rgba(148, 163, 184, 0.18);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 20px;
+    }
+    .wrap { max-width: 1120px; margin: 0 auto; }
+    h1 { margin: 0 0 6px; font-size: 24px; }
+    .sub { color: var(--muted); font-size: 14px; margin-bottom: 14px; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+      align-items: center;
+    }
+    button, select, input {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 13px;
+      font-size: 14px;
+      outline: none;
+    }
+    button { cursor: pointer; transition: 0.15s; }
+    button:hover { border-color: var(--accent); }
+    button.active { background: var(--accent); color: #062033; font-weight: 700; border-color: var(--accent); }
+    input { min-width: 220px; flex: 1; }
+    .stats { margin-left: auto; color: var(--muted); font-size: 13px; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 12px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 15px;
+      cursor: pointer;
+      transition: transform 0.15s, border-color 0.15s;
+      min-height: 142px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .card:hover { transform: translateY(-2px); border-color: var(--accent); }
+    .top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .tag {
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .speak {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 4px 8px;
+      font-size: 12px;
+    }
+    .hanzi { font-size: 28px; font-weight: 700; margin: 10px 0 4px; letter-spacing: 1px; }
+    .pinyin { color: var(--accent); font-size: 15px; font-weight: 600; }
+    .meaning { color: var(--text); font-size: 14px; margin-top: 8px; }
+    .card.hide-meaning .meaning { display: none; }
+    .card.hide-pinyin .pinyin { display: none; }
+    .hint { color: var(--muted); font-size: 11px; margin-top: 10px; }
+
+    /* Bài tập */
+    .quiz-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 14px;
+    }
+    .q-meta { color: var(--accent); font-size: 12px; font-weight: 700; margin-bottom: 6px; }
+    .q-prompt { font-size: 22px; font-weight: 700; margin-bottom: 6px; }
+    .q-sub { color: var(--muted); font-size: 14px; margin-bottom: 14px; }
+    .opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+    .opt { text-align: left; padding: 12px 14px; }
+    .opt.ok { border-color: var(--ok); background: rgba(34, 197, 94, 0.16); }
+    .opt.bad { border-color: var(--bad); background: rgba(239, 68, 68, 0.16); }
+    .feedback { margin-top: 12px; font-size: 14px; min-height: 22px; }
+    .drill-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; }
+    .drill-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 15px;
+    }
+    .drill-card .ans { color: var(--ok); font-size: 13px; margin-top: 8px; display: none; }
+    .drill-card.show-ans .ans { display: block; }
+
+    /* Viết tay */
+    .write-layout {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+    @media (max-width: 820px) {
+      .write-layout { grid-template-columns: 1fr; }
+    }
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+    }
+    .target-hanzi { font-size: 46px; font-weight: 700; line-height: 1.2; margin: 6px 0; }
+    .canvas-wrap {
+      position: relative;
+      width: 100%;
+      max-width: 440px;
+      aspect-ratio: 1 / 1;
+      margin: 0 auto;
+      background: #0b1220;
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      touch-action: none;
+    }
+    canvas { width: 100%; height: 100%; display: block; }
+    .write-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+      justify-content: center;
+    }
+    .check-msg { margin-top: 10px; font-size: 14px; min-height: 22px; text-align: center; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Tiếng Trung Book 1B — Từ vựng, Bài tập & Viết tay</h1>
+    <div class="sub">Dựng theo 8 ảnh đề cương bạn gửi (Bài 16, 17, 18).</div>
+
+    <div class="tabs">
+      <button class="active" id="tabVocab">Từ vựng</button>
+      <button id="tabQuiz">Bài tập</button>
+      <button id="tabWrite">Viết tay</button>
+    </div>
+
+    <!-- TAB TỪ VỰNG -->
+    <section id="vocabSection">
+      <div class="toolbar">
+        <button class="active" data-lesson="all">Tất cả</button>
+        <button data-lesson="16">Bài 16</button>
+        <button data-lesson="17">Bài 17</button>
+        <button data-lesson="18">Bài 18</button>
+        <select id="typeFilter">
+          <option value="all">Mọi loại</option>
+          <option value="vocab">Từ mới</option>
+          <option value="supplementary">Từ bổ sung</option>
+          <option value="picture_vocab">Từ tranh</option>
+          <option value="proper_noun">Tên riêng</option>
+          <option value="note">Ghi chú viết tay</option>
+        </select>
+        <input id="search" type="search" placeholder="Tìm chữ Hán, pinyin, nghĩa..." />
+        <button id="toggleMeaning">Ẩn/Hiện nghĩa</button>
+        <button id="togglePinyin">Ẩn/Hiện pinyin</button>
+        <button id="shuffle">Trộn thẻ</button>
+        <div class="stats" id="stats"></div>
+      </div>
+      <div class="grid" id="grid"></div>
+    </section>
+
+    <!-- TAB BÀI TẬP -->
+    <section id="quizSection" class="hidden">
+      <div class="toolbar">
+        <select id="quizMode">
+          <option value="mcq_meaning">Trắc nghiệm: Chữ Hán → Nghĩa</option>
+          <option value="mcq_pinyin">Trắc nghiệm: Chữ Hán → Pinyin</option>
+          <option value="syllabus_mcq">Bài tập theo đề cương (Thay thế / Tranh / Chú thích)</option>
+        </select>
+        <select id="quizLesson">
+          <option value="all">Mọi bài</option>
+          <option value="16">Bài 16</option>
+          <option value="17">Bài 17</option>
+          <option value="18">Bài 18</option>
+        </select>
+        <button id="nextQuestion">Câu tiếp theo</button>
+        <div class="stats" id="score">Điểm: 0 / 0</div>
+      </div>
+
+      <div class="quiz-box" id="quizBox"></div>
+
+      <div class="toolbar">
+        <button id="toggleAllAnswers">Hiện/Ẩn đáp án luyện nói & thay thế</button>
+      </div>
+      <div class="drill-list" id="drillList"></div>
+    </section>
+
+    <!-- TAB VIẾT TAY -->
+    <section id="writeSection" class="hidden">
+      <div class="toolbar">
+        <select id="writeLesson">
+          <option value="all">Mọi bài</option>
+          <option value="16">Bài 16</option>
+          <option value="17">Bài 17</option>
+          <option value="18">Bài 18</option>
+        </select>
+        <select id="writeWordSelect"></select>
+        <button id="prevWord">← Từ trước</button>
+        <button id="nextWord">Từ sau →</button>
+        <button id="randomWord">Ngẫu nhiên</button>
+      </div>
+
+      <div class="write-layout">
+        <div class="panel">
+          <div class="top">
+            <span class="tag" id="wMeta">Bài 16 · Từ mới</span>
+            <button class="speak" id="wSpeak">🔊 Nghe</button>
+          </div>
+          <div class="target-hanzi" id="wHanzi">现在</div>
+          <div class="pinyin" id="wPinyin">xiànzài</div>
+          <div class="meaning" id="wMeaning">bây giờ, hiện tại</div>
+          <div class="hint" id="wCharInfo">Chữ đang luyện: 现</div>
+          <div class="toolbar" style="margin-top:12px; margin-bottom:0;">
+            <button id="toggleGuide">Ẩn/Hiện chữ mẫu</button>
+            <button id="toggleWriteHint">Ẩn/Hiện nghĩa</button>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="canvas-wrap">
+            <canvas id="pad" width="440" height="440"></canvas>
+          </div>
+          <div class="write-actions">
+            <button id="undoStroke">Hoàn tác nét</button>
+            <button id="clearPad">Xóa bảng</button>
+            <label style="display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);">
+              Nét:
+              <input id="penSize" type="range" min="4" max="24" value="12" style="min-width:80px;padding:0;" />
+            </label>
+            <button id="checkStroke">Tự kiểm tra độ phủ</button>
+          </div>
+          <div class="check-msg" id="checkMsg">Viết đè lên khung ô vuông (dùng chuột hoặc ngón tay).</div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const WORDS = [
+      // Bài 16
+      { lesson: 16, type: "vocab", hanzi: "现在", pinyin: "xiànzài", meaning: "bây giờ, hiện tại" },
+      { lesson: 16, type: "vocab", hanzi: "跟", pinyin: "gēn", meaning: "cùng, với; đi theo" },
+      { lesson: 16, type: "vocab", hanzi: "一起", pinyin: "yìqǐ", meaning: "cùng nhau" },
+      { lesson: 16, type: "vocab", hanzi: "咱们", pinyin: "zánmen", meaning: "chúng ta, chúng mình" },
+      { lesson: 16, type: "vocab", hanzi: "走", pinyin: "zǒu", meaning: "đi" },
+      { lesson: 16, type: "vocab", hanzi: "常（常）", pinyin: "cháng(cháng)", meaning: "thường, thông thường" },
+      { lesson: 16, type: "vocab", hanzi: "借", pinyin: "jiè", meaning: "vay, mượn; cho mượn" },
+      { lesson: 16, type: "vocab", hanzi: "有时候", pinyin: "yǒu shíhou", meaning: "có lúc, có khi" },
+      { lesson: 16, type: "vocab", hanzi: "时候", pinyin: "shíhou", meaning: "thời gian, khi, lúc" },
+      { lesson: 16, type: "vocab", hanzi: "上网", pinyin: "shàng wǎng", meaning: "lên mạng" },
+      { lesson: 16, type: "vocab", hanzi: "网", pinyin: "wǎng", meaning: "mạng, Internet" },
+      { lesson: 16, type: "vocab", hanzi: "查", pinyin: "chá", meaning: "kiểm tra, tra, tìm kiếm" },
+      { lesson: 16, type: "vocab", hanzi: "资料", pinyin: "zīliào", meaning: "tư liệu, tài liệu" },
+      { lesson: 16, type: "vocab", hanzi: "总（是）", pinyin: "zǒng(shì)", meaning: "luôn luôn, tổng" },
+      { lesson: 16, type: "vocab", hanzi: "宿舍", pinyin: "sùshè", meaning: "ký túc xá" },
+      { lesson: 16, type: "vocab", hanzi: "安静", pinyin: "ānjìng", meaning: "yên tĩnh, yên lặng" },
+      { lesson: 16, type: "vocab", hanzi: "晚上", pinyin: "wǎnshang", meaning: "buổi tối" },
+
+      // Bài 17
+      { lesson: 17, type: "vocab", hanzi: "在", pinyin: "zài", meaning: "đang (tiếp diễn); ở" },
+      { lesson: 17, type: "vocab", hanzi: "出来", pinyin: "chūlai", meaning: "ra đây, đi ra" },
+      { lesson: 17, type: "vocab", hanzi: "来", pinyin: "lái", meaning: "đến, tới" },
+      { lesson: 17, type: "vocab", hanzi: "正在", pinyin: "zhèngzài", meaning: "đang" },
+      { lesson: 17, type: "vocab", hanzi: "音乐", pinyin: "yīnyuè", meaning: "âm nhạc" },
+      { lesson: 17, type: "vocab", hanzi: "没有", pinyin: "méiyǒu", meaning: "không có, chưa" },
+      { lesson: 17, type: "vocab", hanzi: "正", pinyin: "zhèng", meaning: "đang" },
+      { lesson: 17, type: "vocab", hanzi: "录音", pinyin: "lùyīn", meaning: "ghi âm, bản ghi âm" },
+      { lesson: 17, type: "vocab", hanzi: "事儿", pinyin: "shìr", meaning: "sự việc, việc" },
+      { lesson: 17, type: "vocab", hanzi: "书店", pinyin: "shūdiàn", meaning: "hiệu sách" },
+      { lesson: 17, type: "vocab", hanzi: "想", pinyin: "xiǎng", meaning: "muốn, nghĩ" },
+      { lesson: 17, type: "vocab", hanzi: "汉英", pinyin: "Hàn-Yīng", meaning: "Hán - Anh" },
+      { lesson: 17, type: "vocab", hanzi: "坐", pinyin: "zuò", meaning: "ngồi, đi (xe/máy bay)" },
+      { lesson: 17, type: "vocab", hanzi: "挤", pinyin: "jǐ", meaning: "chen chúc, chật chội" },
+      { lesson: 17, type: "vocab", hanzi: "骑", pinyin: "qí", meaning: "cưỡi, đi (xe đạp/xe máy)" },
+      { lesson: 17, type: "vocab", hanzi: "行", pinyin: "xíng", meaning: "được, không sao" },
+      { lesson: 17, type: "vocab", hanzi: "学期", pinyin: "xuéqī", meaning: "học kỳ" },
+      { lesson: 17, type: "vocab", hanzi: "门", pinyin: "mén", meaning: "môn (lượng từ môn học)" },
+      { lesson: 17, type: "vocab", hanzi: "课", pinyin: "kè", meaning: "bài, khóa học" },
+      { lesson: 17, type: "vocab", hanzi: "综合", pinyin: "zōnghé", meaning: "tổng hợp" },
+      { lesson: 17, type: "vocab", hanzi: "口语", pinyin: "kǒuyǔ", meaning: "khẩu ngữ" },
+      { lesson: 17, type: "vocab", hanzi: "听力", pinyin: "tīnglì", meaning: "nghe hiểu" },
+      { lesson: 17, type: "vocab", hanzi: "阅读", pinyin: "yuèdú", meaning: "đọc hiểu" },
+      { lesson: 17, type: "vocab", hanzi: "文化", pinyin: "wénhuà", meaning: "văn hóa" },
+      { lesson: 17, type: "vocab", hanzi: "体育", pinyin: "tǐyù", meaning: "thể dục" },
+      { lesson: 17, type: "vocab", hanzi: "教", pinyin: "jiāo", meaning: "dạy" },
+      { lesson: 17, type: "vocab", hanzi: "复习", pinyin: "fùxí", meaning: "ôn tập" },
+      { lesson: 17, type: "vocab", hanzi: "课文", pinyin: "kèwén", meaning: "bài khóa, bài đọc" },
+      { lesson: 17, type: "vocab", hanzi: "预习", pinyin: "yùxí", meaning: "chuẩn bị bài" },
+      { lesson: 17, type: "vocab", hanzi: "生词", pinyin: "shēngcí", meaning: "từ mới" },
+      { lesson: 17, type: "vocab", hanzi: "或者", pinyin: "huòzhě", meaning: "hoặc, hoặc là" },
+      { lesson: 17, type: "vocab", hanzi: "练习", pinyin: "liànxí", meaning: "luyện tập, bài tập" },
+      { lesson: 17, type: "vocab", hanzi: "聊天儿", pinyin: "liáo tiānr", meaning: "nói chuyện, tán chuyện" },
+      { lesson: 17, type: "vocab", hanzi: "发", pinyin: "fā", meaning: "gửi đi, phát" },
+      { lesson: 17, type: "vocab", hanzi: "微信", pinyin: "wēixìn", meaning: "WeChat" },
+      { lesson: 17, type: "vocab", hanzi: "收发", pinyin: "shōufā", meaning: "nhận và gửi" },
+      { lesson: 17, type: "vocab", hanzi: "收", pinyin: "shōu", meaning: "thu, nhận" },
+      { lesson: 17, type: "vocab", hanzi: "邮件", pinyin: "yóujiàn", meaning: "bưu kiện, thư, email" },
+      { lesson: 17, type: "vocab", hanzi: "电影", pinyin: "diànyǐng", meaning: "phim, điện ảnh" },
+      { lesson: 17, type: "vocab", hanzi: "电视剧", pinyin: "diànshìjù", meaning: "phim truyền hình" },
+      { lesson: 17, type: "vocab", hanzi: "电视", pinyin: "diànshì", meaning: "ti vi" },
+      { lesson: 17, type: "vocab", hanzi: "休息", pinyin: "xiūxi", meaning: "nghỉ ngơi" },
+      { lesson: 17, type: "vocab", hanzi: "公园", pinyin: "gōngyuán", meaning: "công viên" },
+      { lesson: 17, type: "vocab", hanzi: "超市", pinyin: "chāoshì", meaning: "siêu thị" },
+      { lesson: 17, type: "vocab", hanzi: "东西", pinyin: "dōngxi", meaning: "đồ, đồ vật" },
+      { lesson: 17, type: "note", hanzi: "打工", pinyin: "dǎgōng", meaning: "làm thêm, việc bán thời gian" },
+      { lesson: 17, type: "note", hanzi: "工作", pinyin: "gōngzuò", meaning: "công việc" },
+      { lesson: 17, type: "supplementary", hanzi: "飞机", pinyin: "fēijī", meaning: "máy bay" },
+      { lesson: 17, type: "supplementary", hanzi: "火车", pinyin: "huǒchē", meaning: "tàu hỏa" },
+      { lesson: 17, type: "supplementary", hanzi: "走路", pinyin: "zǒu lù", meaning: "đi bộ" },
+      { lesson: 17, type: "supplementary", hanzi: "打的", pinyin: "dǎ dī", meaning: "gọi taxi" },
+      { lesson: 17, type: "picture_vocab", hanzi: "报纸", pinyin: "bàozhǐ", meaning: "báo giấy" },
+      { lesson: 17, type: "picture_vocab", hanzi: "跳舞", pinyin: "tiào wǔ", meaning: "nhảy" },
+      { lesson: 17, type: "picture_vocab", hanzi: "唱歌", pinyin: "chàng gē", meaning: "hát" },
+      { lesson: 17, type: "picture_vocab", hanzi: "睡觉", pinyin: "shuì jiào", meaning: "ngủ" },
+      { lesson: 17, type: "picture_vocab", hanzi: "照相", pinyin: "zhào xiàng", meaning: "chụp ảnh" },
+      { lesson: 17, type: "picture_vocab", hanzi: "游泳", pinyin: "yóu yǒng", meaning: "bơi" },
+
+      // Bài 18
+      { lesson: 18, type: "vocab", hanzi: "修", pinyin: "xiū", meaning: "sửa, sửa chữa" },
+      { lesson: 18, type: "vocab", hanzi: "顺便", pinyin: "shùnbiàn", meaning: "nhân tiện, tiện" },
+      { lesson: 18, type: "vocab", hanzi: "替", pinyin: "tì", meaning: "thế, thay thế" },
+      { lesson: 18, type: "vocab", hanzi: "盒", pinyin: "hé", meaning: "hộp, cặp lồng" },
+      { lesson: 18, type: "vocab", hanzi: "曲别针", pinyin: "qūbiézhēn", meaning: "ghim giấy" },
+      { lesson: 18, type: "vocab", hanzi: "拿", pinyin: "ná", meaning: "cầm, lấy, nhặt" },
+      { lesson: 18, type: "vocab", hanzi: "不用", pinyin: "búyòng", meaning: "không cần, không dùng" },
+      { lesson: 18, type: "vocab", hanzi: "用", pinyin: "yòng", meaning: "dùng" },
+      { lesson: 18, type: "vocab", hanzi: "旅行", pinyin: "lǚxíng", meaning: "du lịch" },
+      { lesson: 18, type: "vocab", hanzi: "代表", pinyin: "dàibiǎo", meaning: "đại biểu, đại diện" },
+      { lesson: 18, type: "vocab", hanzi: "团", pinyin: "tuán", meaning: "đoàn" },
+      { lesson: 18, type: "vocab", hanzi: "参观", pinyin: "cānguān", meaning: "tham quan" },
+      { lesson: 18, type: "vocab", hanzi: "当", pinyin: "dāng", meaning: "làm, đảm nhiệm" },
+      { lesson: 18, type: "vocab", hanzi: "翻译", pinyin: "fānyì", meaning: "phiên dịch" },
+      { lesson: 18, type: "vocab", hanzi: "飞", pinyin: "fēi", meaning: "bay" },
+      { lesson: 18, type: "vocab", hanzi: "回来", pinyin: "huílai", meaning: "về, trở về" },
+      { lesson: 18, type: "vocab", hanzi: "帮忙", pinyin: "bāng máng", meaning: "giúp, giúp đỡ" },
+      { lesson: 18, type: "vocab", hanzi: "帮", pinyin: "bāng", meaning: "giúp, giúp đỡ" },
+      { lesson: 18, type: "vocab", hanzi: "浇", pinyin: "jiāo", meaning: "tưới, dội" },
+      { lesson: 18, type: "vocab", hanzi: "花", pinyin: "huā", meaning: "hoa" },
+      { lesson: 18, type: "vocab", hanzi: "没问题", pinyin: "méi wèntí", meaning: "không sao, không vấn đề gì" },
+      { lesson: 18, type: "vocab", hanzi: "问题", pinyin: "wèntí", meaning: "vấn đề, câu hỏi" },
+      { lesson: 18, type: "proper_noun", hanzi: "上海", pinyin: "Shànghǎi", meaning: "Thượng Hải" },
+      { lesson: 18, type: "proper_noun", hanzi: "珍妮", pinyin: "Zhēnnī", meaning: "Jenny" },
+      { lesson: 18, type: "proper_noun", hanzi: "《读者》", pinyin: "Dúzhě", meaning: "Độc giả (tên tạp chí)" }
+    ];
+
+    const SYLLABUS_QUESTIONS = [
+      { lesson: 17, tag: "Bài tập thay thế (1)", prompt: "A: 他在做什么呢？  B: 他在 ______ 呢。（Gợi ý: 听音乐 / 看电视）", sub: "Chọn cách nói đúng theo mẫu bài 17", options: ["听音乐", "打的", "坐火车", "骑车"], answer: "听音乐", explain: "Mẫu (1) dùng các cụm hành động như 听音乐, 看电视, 读课文, 预习生词, 写汉字." },
+      { lesson: 17, tag: "Bài tập thay thế (2)", prompt: "A: 你去的时候，他正在做什么？  B: 我去的时候，他正在 ______ 呢。", sub: "Gợi ý ảnh: gửi tin nhắn WeChat", options: ["发微信", "睡觉", "游泳", "走路"], answer: "发微信", explain: "Trong đề cương mẫu (2) là 发微信呢 (đang gửi WeChat)." },
+      { lesson: 17, tag: "Bài tập thay thế (3)", prompt: "A: 我们怎么去？  B: ______ 去吧。（Từ bổ sung: 火车）", sub: "Chọn phương tiện đúng theo mẫu (3)", options: ["坐火车", "听录音", "看报纸", "照相"], answer: "坐火车", explain: "Đi bằng tàu hỏa dùng 坐火车 (hoặc 坐飞机, 坐车, 走路, 打的)." },
+      { lesson: 17, tag: "Nhìn tranh (5)", prompt: "Tranh đọc báo giấy (报纸) → B: 她正在 ______。", sub: "Nói theo tranh trang 44", options: ["看报纸", "唱歌", "跳舞", "浇花"], answer: "看报纸", explain: "报纸 (bàozhǐ) là báo giấy → 看报纸 (đọc báo)." },
+      { lesson: 18, tag: "Chú thích (1)", prompt: "你顺便替我买一盒 ______ 和一本《读者》吧。", sub: "Điền từ chỉ ghim giấy", options: ["曲别针", "宿舍", "录音", "文化"], answer: "曲别针", explain: "一盒曲别针 = một hộp ghim giấy." },
+      { lesson: 18, tag: "Chú thích (2)", prompt: "Câu nào dùng để nhận lời nhờ vả tự nhiên nhất trong Bài 18?", sub: "Đáp lại lời nhờ giúp đỡ", options: ["没问题。", "我不会。", "太挤了。", "没有课。"], answer: "没问题。", explain: "没问题 (không vấn đề gì) dùng khi đồng ý giúp ai đó." }
+    ];
+
+    const DRILLS = [
+      { lesson: 17, title: "Thay thế (1) — Đang làm gì", q: "A: 他在做什么呢？ → Thay bằng: 读课文 / 预习生词 / 写汉字", a: "他正在读课文呢。/ 他正在预习生词呢。/ 他正在写汉字呢。" },
+      { lesson: 17, title: "Thay thế (2) — Lúc bạn đến", q: "A: 你去的时候，他正在做什么？ → Thay bằng: 看照片 / 聊天儿 / 上网", a: "我去的时候，他正在看照片/聊天儿/上网呢。" },
+      { lesson: 17, title: "Thay thế (3) — Đi bằng gì", q: "A: 我们怎么去？ → Thay bằng: 坐飞机 / 打的 / 走路", a: "坐飞机去吧。/ 打的去吧。/ 走路去吧。" },
+      { lesson: 17, title: "Nói theo tranh (5)", q: "跳舞 / 唱歌 / 睡觉 / 照相 / 游泳", a: "他/她在跳舞、唱歌、睡觉、照相、游泳。" },
+      { lesson: 18, title: "Cấu trúc 顺便 + 替 + V", q: "Nhờ mua hộ 1 hộp ghim giấy và 1 cuốn 《读者》", a: "你顺便替我买一盒曲别针和一本《读者》吧。" },
+      { lesson: 16, title: "Cấu trúc 跟 + A + 一起 + V", q: "Ghi chú trong ảnh: cùng bạn đi học", a: "玛丽跟朋友一起去学校。" }
+    ];
+
+    const typeLabel = { vocab: "Từ mới", supplementary: "Bổ sung", picture_vocab: "Tranh", proper_noun: "Tên riêng", note: "Ghi chú" };
+
+    function speak(text) {
+      if (!("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text.replace(/[（）《》]/g, ""));
+      u.lang = "zh-CN";
+      window.speechSynthesis.speak(u);
+    }
+
+    // Tabs
+    const sections = {
+      vocab: { btn: document.getElementById("tabVocab"), el: document.getElementById("vocabSection") },
+      quiz: { btn: document.getElementById("tabQuiz"), el: document.getElementById("quizSection") },
+      write: { btn: document.getElementById("tabWrite"), el: document.getElementById("writeSection") }
+    };
+    function switchTab(name) {
+      Object.entries(sections).forEach(([k, v]) => {
+        v.btn.classList.toggle("active", k === name);
+        v.el.classList.toggle("hidden", k !== name);
+      });
+      if (name === "quiz") { renderQuestion(); renderDrills(); }
+      if (name === "write") { redrawPad(); }
+    }
+    sections.vocab.btn.onclick = () => switchTab("vocab");
+    sections.quiz.btn.onclick = () => switchTab("quiz");
+    sections.write.btn.onclick = () => switchTab("write");
+
+    // Vocab
+    let list = [...WORDS], currentLesson = "all", hideMeaning = false, hidePinyin = false;
+    function renderVocab() {
+      const q = document.getElementById("search").value.trim().toLowerCase();
+      const type = document.getElementById("typeFilter").value;
+      const filtered = list.filter(w =>
+        (currentLesson === "all" || String(w.lesson) === currentLesson) &&
+        (type === "all" || w.type === type) &&
+        (!q || w.hanzi.toLowerCase().includes(q) || w.pinyin.toLowerCase().includes(q) || w.meaning.toLowerCase().includes(q))
+      );
+      document.getElementById("grid").innerHTML = filtered.map(w => `
+        <div class="card ${hideMeaning ? "hide-meaning" : ""} ${hidePinyin ? "hide-pinyin" : ""}" onclick="this.classList.toggle('hide-meaning')">
+          <div>
+            <div class="top">
+              <span class="tag">Bài ${w.lesson} · ${typeLabel[w.type] || w.type}</span>
+              <button class="speak" onclick="event.stopPropagation(); speak('${w.hanzi.replace(/'/g, "\\'")}')">🔊</button>
+            </div>
+            <div class="hanzi">${w.hanzi}</div>
+            <div class="pinyin">${w.pinyin}</div>
+            <div class="meaning">${w.meaning}</div>
+          </div>
+          <div class="hint">Bấm để ẩn/hiện nghĩa</div>
+        </div>
+      `).join("");
+      document.getElementById("stats").textContent = `Hiển thị ${filtered.length} / ${WORDS.length} từ`;
+    }
+    document.querySelectorAll("[data-lesson]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-lesson]").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentLesson = btn.dataset.lesson;
+        renderVocab();
+      });
+    });
+    document.getElementById("typeFilter").addEventListener("change", renderVocab);
+    document.getElementById("search").addEventListener("input", renderVocab);
+    document.getElementById("toggleMeaning").addEventListener("click", () => { hideMeaning = !hideMeaning; renderVocab(); });
+    document.getElementById("togglePinyin").addEventListener("click", () => { hidePinyin = !hidePinyin; renderVocab(); });
+    document.getElementById("shuffle").addEventListener("click", () => { list.sort(() => Math.random() - 0.5); renderVocab(); });
+
+    // Quiz
+    let score = 0, total = 0, answered = false, currentQ = null;
+    function pickMcq(mode, lesson) {
+      const pool = WORDS.filter(w => lesson === "all" || String(w.lesson) === lesson);
+      const source = pool.length >= 4 ? pool : WORDS;
+      const target = source[Math.floor(Math.random() * source.length)];
+      const field = mode === "mcq_pinyin" ? "pinyin" : "meaning";
+      const distractors = [...WORDS].filter(w => w.hanzi !== target.hanzi).sort(() => Math.random() - 0.5).slice(0, 3).map(w => w[field]);
+      const options = [target[field], ...distractors].sort(() => Math.random() - 0.5);
+      return { lesson: target.lesson, tag: mode === "mcq_pinyin" ? "Trắc nghiệm Pinyin" : "Trắc nghiệm Nghĩa", prompt: target.hanzi, sub: mode === "mcq_pinyin" ? "Chọn pinyin đúng" : `Pinyin: ${target.pinyin} — Chọn nghĩa tiếng Việt`, options, answer: target[field], explain: `${target.hanzi} (${target.pinyin}) = ${target.meaning}` };
+    }
+    function renderQuestion() {
+      answered = false;
+      const mode = document.getElementById("quizMode").value;
+      const lesson = document.getElementById("quizLesson").value;
+      if (mode === "syllabus_mcq") {
+        const pool = SYLLABUS_QUESTIONS.filter(q => lesson === "all" || String(q.lesson) === lesson);
+        const listQ = pool.length ? pool : SYLLABUS_QUESTIONS;
+        currentQ = listQ[Math.floor(Math.random() * listQ.length)];
+      } else currentQ = pickMcq(mode, lesson);
+      const box = document.getElementById("quizBox");
+      box.innerHTML = `<div class="q-meta">Bài ${currentQ.lesson} · ${currentQ.tag}</div><div class="q-prompt">${currentQ.prompt}</div><div class="q-sub">${currentQ.sub}</div><div class="opts">${currentQ.options.map(opt => `<button class="opt" data-opt="${opt.replace(/"/g, "&quot;")}">${opt}</button>`).join("")}</div><div class="feedback" id="feedback"></div>`;
+      box.querySelectorAll(".opt").forEach(btn => {
+        btn.onclick = () => {
+          if (answered) return;
+          answered = true; total++;
+          const chosen = btn.dataset.opt, isOk = chosen === currentQ.answer;
+          if (isOk) score++;
+          box.querySelectorAll(".opt").forEach(b => {
+            if (b.dataset.opt === currentQ.answer) b.classList.add("ok");
+            else if (b === btn) b.classList.add("bad");
+          });
+          document.getElementById("feedback").textContent = (isOk ? "Đúng rồi! " : "Chưa đúng. ") + currentQ.explain;
+          document.getElementById("score").textContent = `Điểm: ${score} / ${total}`;
+        };
+      });
+    }
+    function renderDrills() {
+      const lesson = document.getElementById("quizLesson").value;
+      const filtered = DRILLS.filter(d => lesson === "all" || String(d.lesson) === lesson);
+      document.getElementById("drillList").innerHTML = filtered.map(d => `<div class="drill-card" onclick="this.classList.toggle('show-ans')"><div class="q-meta">Bài ${d.lesson} · ${d.title}</div><div>${d.q}</div><div class="ans">Đáp án gợi ý: ${d.a}</div><div class="hint">Bấm để hiện/ẩn đáp án</div></div>`).join("");
+    }
+    document.getElementById("quizMode").addEventListener("change", renderQuestion);
+    document.getElementById("quizLesson").addEventListener("change", () => { renderQuestion(); renderDrills(); });
+    document.getElementById("nextQuestion").addEventListener("click", renderQuestion);
+    document.getElementById("toggleAllAnswers").addEventListener("click", () => document.querySelectorAll(".drill-card").forEach(c => c.classList.toggle("show-ans")));
+
+    // Handwriting Canvas
+    const pad = document.getElementById("pad");
+    const ctx = pad.getContext("2d");
+    const writeLessonEl = document.getElementById("writeLesson");
+    const writeWordSelect = document.getElementById("writeWordSelect");
+    let writePool = [...WORDS], writeIdx = 0, showGuide = true, showWriteMeaning = true;
+    let strokes = [], currentStroke = null, drawing = false;
+
+    function syncWritePool() {
+      const lv = writeLessonEl.value;
+      writePool = WORDS.filter(w => lv === "all" || String(w.lesson) === lv);
+      writeIdx = 0;
+      writeWordSelect.innerHTML = writePool.map((w, i) => `<option value="${i}">Bài ${w.lesson} — ${w.hanzi} (${w.pinyin})</option>`).join("");
+      updateWriteInfo();
+    }
+    function updateWriteInfo() {
+      const w = writePool[writeIdx] || WORDS[0];
+      writeWordSelect.value = String(writeIdx);
+      document.getElementById("wMeta").textContent = `Bài ${w.lesson} · ${typeLabel[w.type] || w.type}`;
+      document.getElementById("wHanzi").textContent = w.hanzi;
+      document.getElementById("wPinyin").textContent = w.pinyin;
+      const mEl = document.getElementById("wMeaning");
+      mEl.textContent = w.meaning;
+      mEl.style.display = showWriteMeaning ? "block" : "none";
+      const clean = w.hanzi.replace(/[（）《》]/g, "");
+      document.getElementById("wCharInfo").textContent = `Số chữ: ${clean.length} — Chữ mẫu: ${clean}`;
+      redrawPad();
+    }
+    function drawGridAndGuide() {
+      const s = pad.width;
+      ctx.clearRect(0, 0, s, s);
+      // Lưới mễ tự cách
+      ctx.strokeStyle = "rgba(148, 163, 184, 0.22)";
+      ctx.lineWidth = 1;
+      ctx.setLineDash([6, 6]);
+      ctx.beginPath();
+      ctx.moveTo(s / 2, 0); ctx.lineTo(s / 2, s);
+      ctx.moveTo(0, s / 2); ctx.lineTo(s, s / 2);
+      ctx.moveTo(0, 0); ctx.lineTo(s, s);
+      ctx.moveTo(s, 0); ctx.lineTo(0, s);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      if (showGuide) {
+        const w = writePool[writeIdx] || WORDS[0];
+        const clean = w.hanzi.replace(/[（）《》]/g, "");
+        const fontSize = clean.length === 1 ? 310 : clean.length === 2 ? 195 : 145;
+        ctx.fillStyle = "rgba(148, 163, 184, 0.16)";
+        ctx.font = `700 ${fontSize}px "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif`;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(clean, s / 2, s / 2 + 12);
+      }
+    }
+    function redrawPad() {
+      drawGridAndGuide();
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+      ctx.strokeStyle = "#38bdf8";
+      for (const st of strokes) {
+        if (!st.pts.length) continue;
+        ctx.lineWidth = st.size;
+        ctx.beginPath();
+        ctx.moveTo(st.pts[0].x, st.pts[0].y);
+        for (let i = 1; i < st.pts.length; i++) ctx.lineTo(st.pts[i].x, st.pts[i].y);
+        ctx.stroke();
+      }
+    }
+    function getPos(e) {
+      const rect = pad.getBoundingClientRect();
+      const t = e.touches ? e.touches[0] : e;
+      return {
+        x: ((t.clientX - rect.left) / rect.width) * pad.width,
+        y: ((t.clientY - rect.top) / rect.height) * pad.height
+      };
+    }
+    function startDraw(e) {
+      e.preventDefault();
+      drawing = true;
+      const p = getPos(e);
+      currentStroke = { size: Number(document.getElementById("penSize").value), pts: [p] };
+      strokes.push(currentStroke);
+      redrawPad();
+    }
+    function moveDraw(e) {
+      if (!drawing || !currentStroke) return;
+      e.preventDefault();
+      currentStroke.pts.push(getPos(e));
+      redrawPad();
+    }
+    function endDraw() { drawing = false; currentStroke = null; }
+
+    pad.addEventListener("pointerdown", startDraw);
+    pad.addEventListener("pointermove", moveDraw);
+    window.addEventListener("pointerup", endDraw);
+
+    writeLessonEl.addEventListener("change", () => { strokes = []; syncWritePool(); });
+    writeWordSelect.addEventListener("change", () => { writeIdx = Number(writeWordSelect.value); strokes = []; updateWriteInfo(); });
+    document.getElementById("prevWord").onclick = () => { writeIdx = (writeIdx - 1 + writePool.length) % writePool.length; strokes = []; updateWriteInfo(); };
+    document.getElementById("nextWord").onclick = () => { writeIdx = (writeIdx + 1) % writePool.length; strokes = []; updateWriteInfo(); };
+    document.getElementById("randomWord").onclick = () => { writeIdx = Math.floor(Math.random() * writePool.length); strokes = []; updateWriteInfo(); };
+    document.getElementById("undoStroke").onclick = () => { strokes.pop(); redrawPad(); };
+    document.getElementById("clearPad").onclick = () => { strokes = []; document.getElementById("checkMsg").textContent = "Đã xóa bảng."; redrawPad(); };
+    document.getElementById("toggleGuide").onclick = () => { showGuide = !showGuide; redrawPad(); };
+    document.getElementById("toggleWriteHint").onclick = () => { showWriteMeaning = !showWriteMeaning; updateWriteInfo(); };
+    document.getElementById("wSpeak").onclick = () => speak((writePool[writeIdx] || WORDS[0]).hanzi);
+
+    document.getElementById("checkStroke").onclick = () => {
+      if (!strokes.length) {
+        document.getElementById("checkMsg").textContent = "Bạn chưa viết nét nào.";
+        return;
+      }
+      // So sánh tương đối mật độ pixel nét vẽ với vùng chữ mẫu
+      const w = writePool[writeIdx] || WORDS[0];
+      const clean = w.hanzi.replace(/[（）《》]/g, "");
+      const off = document.createElement("canvas");
+      off.width = pad.width; off.height = pad.height;
+      const octx = off.getContext("2d");
+      const fontSize = clean.length === 1 ? 310 : clean.length === 2 ? 195 : 145;
+      octx.fillStyle = "#fff";
+      octx.font = `700 ${fontSize}px "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif`;
+      octx.textAlign = "center"; octx.textBaseline = "middle";
+      octx.fillText(clean, off.width / 2, off.height / 2 + 12);
+      const guideData = octx.getImageData(0, 0, off.width, off.height).data;
+
+      const userCanvas = document.createElement("canvas");
+      userCanvas.width = pad.width; userCanvas.height = pad.height;
+      const uctx = userCanvas.getContext("2d");
+      uctx.lineCap = "round"; uctx.lineJoin = "round"; uctx.strokeStyle = "#fff";
+      for (const st of strokes) {
+        uctx.lineWidth = st.size;
+        uctx.beginPath();
+        st.pts.forEach((p, i) => i ? uctx.lineTo(p.x, p.y) : uctx.moveTo(p.x, p.y));
+        uctx.stroke();
+      }
+      const userData = uctx.getImageData(0, 0, off.width, off.height).data;
+
+      let guidePx = 0, hitPx = 0, userPx = 0;
+      for (let i = 3; i < guideData.length; i += 4) {
+        const g = guideData[i] > 40, u = userData[i] > 40;
+        if (g) guidePx++;
+        if (u) userPx++;
+        if (g && u) hitPx++;
+      }
+      const coverage = guidePx ? Math.round((hitPx / guidePx) * 100) : 0;
+      const precision = userPx ? Math.round((hitPx / userPx) * 100) : 0;
+      document.getElementById("checkMsg").textContent =
+        `Độ phủ chữ mẫu: ${coverage}% · Độ bám nét: ${precision}% (${strokes.length} nét).`;
+    };
+
+    renderVocab();
+    syncWritePool();
+  </script>
+</body>
+</html>
