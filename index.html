@@ -160,7 +160,7 @@
 <body>
   <div class="wrap">
     <h1>Tiếng Trung Book 1B — Từ vựng, Bài tập & Viết tay</h1>
-    <div class="sub">Dựng theo 8 ảnh đề cương bạn gửi (Bài 16, 17, 18).</div>
+    <div class="sub">Đã cập nhật đủ Bài 16, 17, 18 theo bộ ảnh mới nhất (gồm cả 1. 在 và 2. 出来).</div>
 
     <div class="tabs">
       <button class="active" id="tabVocab">Từ vựng</button>
@@ -181,7 +181,7 @@
           <option value="supplementary">Từ bổ sung</option>
           <option value="picture_vocab">Từ tranh</option>
           <option value="proper_noun">Tên riêng</option>
-          <option value="note">Ghi chú viết tay</option>
+          <option value="note">Ghi chú / từ phụ</option>
         </select>
         <input id="search" type="search" placeholder="Tìm chữ Hán, pinyin, nghĩa..." />
         <button id="toggleMeaning">Ẩn/Hiện nghĩa</button>
@@ -242,9 +242,9 @@
           <div class="target-hanzi" id="wHanzi">现在</div>
           <div class="pinyin" id="wPinyin">xiànzài</div>
           <div class="meaning" id="wMeaning">bây giờ, hiện tại</div>
-          <div class="hint" id="wCharInfo">Chữ đang luyện: 现</div>
+          <div class="hint" id="wCharInfo">Số chữ: 2 — Chữ mẫu: 现在</div>
           <div class="toolbar" style="margin-top:12px; margin-bottom:0;">
-            <button id="toggleGuide">Ẩn/Hiện chữ mẫu</button>
+            <button id="toggleGuide">Hiện chữ mẫu</button>
             <button id="toggleWriteHint">Ẩn/Hiện nghĩa</button>
           </div>
         </div>
@@ -262,7 +262,7 @@
             </label>
             <button id="checkStroke">Tự kiểm tra độ phủ</button>
           </div>
-          <div class="check-msg" id="checkMsg">Viết đè lên khung ô vuông (dùng chuột hoặc ngón tay).</div>
+          <div class="check-msg" id="checkMsg">Chữ mẫu đang tắt mặc định — bấm "Hiện chữ mẫu" nếu cần đối chiếu.</div>
         </div>
       </div>
     </section>
@@ -281,7 +281,7 @@
       { lesson: 16, type: "vocab", hanzi: "有时候", pinyin: "yǒu shíhou", meaning: "có lúc, có khi" },
       { lesson: 16, type: "vocab", hanzi: "时候", pinyin: "shíhou", meaning: "thời gian, khi, lúc" },
       { lesson: 16, type: "vocab", hanzi: "上网", pinyin: "shàng wǎng", meaning: "lên mạng" },
-      { lesson: 16, type: "vocab", hanzi: "网", pinyin: "wǎng", meaning: "mạng, Internet" },
+      { lesson: 16, type: "note", hanzi: "网", pinyin: "wǎng", meaning: "mạng, Internet" },
       { lesson: 16, type: "vocab", hanzi: "查", pinyin: "chá", meaning: "kiểm tra, tra, tìm kiếm" },
       { lesson: 16, type: "vocab", hanzi: "资料", pinyin: "zīliào", meaning: "tư liệu, tài liệu" },
       { lesson: 16, type: "vocab", hanzi: "总（是）", pinyin: "zǒng(shì)", meaning: "luôn luôn, tổng" },
@@ -292,6 +292,7 @@
       // Bài 17
       { lesson: 17, type: "vocab", hanzi: "在", pinyin: "zài", meaning: "đang (tiếp diễn); ở" },
       { lesson: 17, type: "vocab", hanzi: "出来", pinyin: "chūlai", meaning: "ra đây, đi ra" },
+      { lesson: 17, type: "note", hanzi: "去", pinyin: "qù", meaning: "đi (xa khỏi)" },
       { lesson: 17, type: "vocab", hanzi: "来", pinyin: "lái", meaning: "đến, tới" },
       { lesson: 17, type: "vocab", hanzi: "正在", pinyin: "zhèngzài", meaning: "đang" },
       { lesson: 17, type: "vocab", hanzi: "音乐", pinyin: "yīnyuè", meaning: "âm nhạc" },
@@ -302,9 +303,9 @@
       { lesson: 17, type: "vocab", hanzi: "书店", pinyin: "shūdiàn", meaning: "hiệu sách" },
       { lesson: 17, type: "vocab", hanzi: "想", pinyin: "xiǎng", meaning: "muốn, nghĩ" },
       { lesson: 17, type: "vocab", hanzi: "汉英", pinyin: "Hàn-Yīng", meaning: "Hán - Anh" },
-      { lesson: 17, type: "vocab", hanzi: "坐", pinyin: "zuò", meaning: "ngồi, đi (xe/máy bay)" },
-      { lesson: 17, type: "vocab", hanzi: "挤", pinyin: "jǐ", meaning: "chen chúc, chật chội" },
-      { lesson: 17, type: "vocab", hanzi: "骑", pinyin: "qí", meaning: "cưỡi, đi (xe đạp/xe máy)" },
+      { lesson: 17, type: "vocab", hanzi: "坐", pinyin: "zuò", meaning: "ngồi, đi (xe 4 bánh, máy bay)" },
+      { lesson: 17, type: "vocab", hanzi: "挤", pinyin: "jǐ", meaning: "chen chúc, bóp, nặn, dồn đống" },
+      { lesson: 17, type: "vocab", hanzi: "骑", pinyin: "qí", meaning: "cưỡi, đi (xe 2 bánh)" },
       { lesson: 17, type: "vocab", hanzi: "行", pinyin: "xíng", meaning: "được, không sao" },
       { lesson: 17, type: "vocab", hanzi: "学期", pinyin: "xuéqī", meaning: "học kỳ" },
       { lesson: 17, type: "vocab", hanzi: "门", pinyin: "mén", meaning: "môn (lượng từ môn học)" },
@@ -323,14 +324,14 @@
       { lesson: 17, type: "vocab", hanzi: "或者", pinyin: "huòzhě", meaning: "hoặc, hoặc là" },
       { lesson: 17, type: "vocab", hanzi: "练习", pinyin: "liànxí", meaning: "luyện tập, bài tập" },
       { lesson: 17, type: "vocab", hanzi: "聊天儿", pinyin: "liáo tiānr", meaning: "nói chuyện, tán chuyện" },
-      { lesson: 17, type: "vocab", hanzi: "发", pinyin: "fā", meaning: "gửi đi, phát" },
+      { lesson: 17, type: "vocab", hanzi: "发", pinyin: "fā", meaning: "gửi đi, chuyển, phát" },
       { lesson: 17, type: "vocab", hanzi: "微信", pinyin: "wēixìn", meaning: "WeChat" },
-      { lesson: 17, type: "vocab", hanzi: "收发", pinyin: "shōufā", meaning: "nhận và gửi" },
-      { lesson: 17, type: "vocab", hanzi: "收", pinyin: "shōu", meaning: "thu, nhận" },
+      { lesson: 17, type: "vocab", hanzi: "收发", pinyin: "shōufā", meaning: "nhận và chuyển" },
+      { lesson: 17, type: "note", hanzi: "收", pinyin: "shōu", meaning: "thu, nhận" },
       { lesson: 17, type: "vocab", hanzi: "邮件", pinyin: "yóujiàn", meaning: "bưu kiện, thư, email" },
       { lesson: 17, type: "vocab", hanzi: "电影", pinyin: "diànyǐng", meaning: "phim, điện ảnh" },
       { lesson: 17, type: "vocab", hanzi: "电视剧", pinyin: "diànshìjù", meaning: "phim truyền hình" },
-      { lesson: 17, type: "vocab", hanzi: "电视", pinyin: "diànshì", meaning: "ti vi" },
+      { lesson: 17, type: "note", hanzi: "电视", pinyin: "diànshì", meaning: "ti vi, vô tuyến" },
       { lesson: 17, type: "vocab", hanzi: "休息", pinyin: "xiūxi", meaning: "nghỉ ngơi" },
       { lesson: 17, type: "vocab", hanzi: "公园", pinyin: "gōngyuán", meaning: "công viên" },
       { lesson: 17, type: "vocab", hanzi: "超市", pinyin: "chāoshì", meaning: "siêu thị" },
@@ -356,21 +357,22 @@
       { lesson: 18, type: "vocab", hanzi: "曲别针", pinyin: "qūbiézhēn", meaning: "ghim giấy" },
       { lesson: 18, type: "vocab", hanzi: "拿", pinyin: "ná", meaning: "cầm, lấy, nhặt" },
       { lesson: 18, type: "vocab", hanzi: "不用", pinyin: "búyòng", meaning: "không cần, không dùng" },
-      { lesson: 18, type: "vocab", hanzi: "用", pinyin: "yòng", meaning: "dùng" },
-      { lesson: 18, type: "vocab", hanzi: "旅行", pinyin: "lǚxíng", meaning: "du lịch" },
+      { lesson: 18, type: "note", hanzi: "用", pinyin: "yòng", meaning: "dùng" },
+      { lesson: 18, type: "vocab", hanzi: "旅行", pinyin: "lǚxíng", meaning: "du lịch, lữ hành" },
       { lesson: 18, type: "vocab", hanzi: "代表", pinyin: "dàibiǎo", meaning: "đại biểu, đại diện" },
       { lesson: 18, type: "vocab", hanzi: "团", pinyin: "tuán", meaning: "đoàn" },
       { lesson: 18, type: "vocab", hanzi: "参观", pinyin: "cānguān", meaning: "tham quan" },
       { lesson: 18, type: "vocab", hanzi: "当", pinyin: "dāng", meaning: "làm, đảm nhiệm" },
       { lesson: 18, type: "vocab", hanzi: "翻译", pinyin: "fānyì", meaning: "phiên dịch" },
-      { lesson: 18, type: "vocab", hanzi: "飞", pinyin: "fēi", meaning: "bay" },
+      { lesson: 18, type: "note", hanzi: "飞", pinyin: "fēi", meaning: "bay" },
       { lesson: 18, type: "vocab", hanzi: "回来", pinyin: "huílai", meaning: "về, trở về" },
       { lesson: 18, type: "vocab", hanzi: "帮忙", pinyin: "bāng máng", meaning: "giúp, giúp đỡ" },
-      { lesson: 18, type: "vocab", hanzi: "帮", pinyin: "bāng", meaning: "giúp, giúp đỡ" },
-      { lesson: 18, type: "vocab", hanzi: "浇", pinyin: "jiāo", meaning: "tưới, dội" },
+      { lesson: 18, type: "note", hanzi: "帮", pinyin: "bāng", meaning: "giúp, giúp đỡ" },
+      { lesson: 18, type: "vocab", hanzi: "浇", pinyin: "jiāo", meaning: "tưới, dội, đổ" },
       { lesson: 18, type: "vocab", hanzi: "花", pinyin: "huā", meaning: "hoa" },
       { lesson: 18, type: "vocab", hanzi: "没问题", pinyin: "méi wèntí", meaning: "không sao, không vấn đề gì" },
       { lesson: 18, type: "vocab", hanzi: "问题", pinyin: "wèntí", meaning: "vấn đề, câu hỏi" },
+      { lesson: 18, type: "note", hanzi: "次", pinyin: "cì", meaning: "lần, chuyến (ghi chú viết tay)" },
       { lesson: 18, type: "proper_noun", hanzi: "上海", pinyin: "Shànghǎi", meaning: "Thượng Hải" },
       { lesson: 18, type: "proper_noun", hanzi: "珍妮", pinyin: "Zhēnnī", meaning: "Jenny" },
       { lesson: 18, type: "proper_noun", hanzi: "《读者》", pinyin: "Dúzhě", meaning: "Độc giả (tên tạp chí)" }
@@ -404,7 +406,6 @@
       window.speechSynthesis.speak(u);
     }
 
-    // Tabs
     const sections = {
       vocab: { btn: document.getElementById("tabVocab"), el: document.getElementById("vocabSection") },
       quiz: { btn: document.getElementById("tabQuiz"), el: document.getElementById("quizSection") },
@@ -422,7 +423,6 @@
     sections.quiz.btn.onclick = () => switchTab("quiz");
     sections.write.btn.onclick = () => switchTab("write");
 
-    // Vocab
     let list = [...WORDS], currentLesson = "all", hideMeaning = false, hidePinyin = false;
     function renderVocab() {
       const q = document.getElementById("search").value.trim().toLowerCase();
@@ -462,7 +462,6 @@
     document.getElementById("togglePinyin").addEventListener("click", () => { hidePinyin = !hidePinyin; renderVocab(); });
     document.getElementById("shuffle").addEventListener("click", () => { list.sort(() => Math.random() - 0.5); renderVocab(); });
 
-    // Quiz
     let score = 0, total = 0, answered = false, currentQ = null;
     function pickMcq(mode, lesson) {
       const pool = WORDS.filter(w => lesson === "all" || String(w.lesson) === lesson);
@@ -509,14 +508,16 @@
     document.getElementById("nextQuestion").addEventListener("click", renderQuestion);
     document.getElementById("toggleAllAnswers").addEventListener("click", () => document.querySelectorAll(".drill-card").forEach(c => c.classList.toggle("show-ans")));
 
-    // Handwriting Canvas
     const pad = document.getElementById("pad");
     const ctx = pad.getContext("2d");
     const writeLessonEl = document.getElementById("writeLesson");
     const writeWordSelect = document.getElementById("writeWordSelect");
-    let writePool = [...WORDS], writeIdx = 0, showGuide = true, showWriteMeaning = true;
+    let writePool = [...WORDS], writeIdx = 0, showGuide = false, showWriteMeaning = true;
     let strokes = [], currentStroke = null, drawing = false;
 
+    function syncGuideBtnLabel() {
+      document.getElementById("toggleGuide").textContent = showGuide ? "Ẩn chữ mẫu" : "Hiện chữ mẫu";
+    }
     function syncWritePool() {
       const lv = writeLessonEl.value;
       writePool = WORDS.filter(w => lv === "all" || String(w.lesson) === lv);
@@ -535,12 +536,12 @@
       mEl.style.display = showWriteMeaning ? "block" : "none";
       const clean = w.hanzi.replace(/[（）《》]/g, "");
       document.getElementById("wCharInfo").textContent = `Số chữ: ${clean.length} — Chữ mẫu: ${clean}`;
+      syncGuideBtnLabel();
       redrawPad();
     }
     function drawGridAndGuide() {
       const s = pad.width;
       ctx.clearRect(0, 0, s, s);
-      // Lưới mễ tự cách
       ctx.strokeStyle = "rgba(148, 163, 184, 0.22)";
       ctx.lineWidth = 1;
       ctx.setLineDash([6, 6]);
@@ -612,7 +613,7 @@
     document.getElementById("randomWord").onclick = () => { writeIdx = Math.floor(Math.random() * writePool.length); strokes = []; updateWriteInfo(); };
     document.getElementById("undoStroke").onclick = () => { strokes.pop(); redrawPad(); };
     document.getElementById("clearPad").onclick = () => { strokes = []; document.getElementById("checkMsg").textContent = "Đã xóa bảng."; redrawPad(); };
-    document.getElementById("toggleGuide").onclick = () => { showGuide = !showGuide; redrawPad(); };
+    document.getElementById("toggleGuide").onclick = () => { showGuide = !showGuide; syncGuideBtnLabel(); redrawPad(); };
     document.getElementById("toggleWriteHint").onclick = () => { showWriteMeaning = !showWriteMeaning; updateWriteInfo(); };
     document.getElementById("wSpeak").onclick = () => speak((writePool[writeIdx] || WORDS[0]).hanzi);
 
@@ -621,7 +622,6 @@
         document.getElementById("checkMsg").textContent = "Bạn chưa viết nét nào.";
         return;
       }
-      // So sánh tương đối mật độ pixel nét vẽ với vùng chữ mẫu
       const w = writePool[writeIdx] || WORDS[0];
       const clean = w.hanzi.replace(/[（）《》]/g, "");
       const off = document.createElement("canvas");
